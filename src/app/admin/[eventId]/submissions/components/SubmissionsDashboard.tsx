@@ -70,7 +70,7 @@ const CSV_HEADERS = [
 export type Event = {
   id: string;
   name: string;
-  date: Date;
+  date: Date | string;
   url: string;
   secret: string;
 };
@@ -83,6 +83,7 @@ export default function SubmissionsDashboard({
   isAdmin: boolean;
 }) {
   const branding = getBrandingClient();
+  const eventDate = new Date(initialEvent.date);
   const { data: submissions, refetch } = api.submission.all.useQuery({
     eventId: initialEvent.id,
     secret: initialEvent.secret,
@@ -309,7 +310,7 @@ export default function SubmissionsDashboard({
                       <div className="flex items-center gap-1 text-sm text-muted-foreground">
                         <CalendarIcon className="h-3 w-3" />
                         <time>
-                          {initialEvent.date.toLocaleDateString("en-US", {
+                          {eventDate.toLocaleDateString("en-US", {
                             timeZone: "UTC",
                             weekday: "short",
                             year: "numeric",
